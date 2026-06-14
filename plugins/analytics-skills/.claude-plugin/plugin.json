@@ -1,0 +1,20 @@
+{
+  "name": "analytics-skills",
+  "version": "0.5.0",
+  "description": "An agentic skills framework for analytical work. Enforces a methodology that keeps numbers rooted in truth: framing \u2192 discovery \u2192 planning \u2192 predict-then-query \u2192 reconciliation \u2192 multiverse \u2192 review \u2192 evidence. Modeled on Superpowers' shape, applied to data analysis instead of software development.",
+  "author": {
+    "name": "Sam Wedll",
+    "url": "https://samwedll.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "data-analysis",
+    "methodology",
+    "rigor",
+    "sql",
+    "statistics",
+    "calibration",
+    "reproducibility"
+  ]
+}

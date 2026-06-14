@@ -1,0 +1,25 @@
+# Runtime methodology DB (created by getting-started bootstrap in user working dirs)
+.analytics/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.claude/
+
+# Local backups
+*.bak
+*.orig

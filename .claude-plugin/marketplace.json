@@ -1,0 +1,27 @@
+{
+  "name": "analytics-skills",
+  "owner": {
+    "name": "Sam Wedll",
+    "url": "https://samwedll.com"
+  },
+  "metadata": {
+    "description": "An agentic skills framework for analytical work \u2014 methodology that keeps numbers rooted in truth.",
+    "version": "0.5.0"
+  },
+  "plugins": [
+    {
+      "name": "analytics-skills",
+      "source": "./plugins/analytics-skills",
+      "description": "Twelve composable skills enforcing analytical rigor: framing, discovery, planning, predict-then-query, reconciliation, confound audit, multiverse analysis, sensitivity, self-review, evidence-over-claims, and skill authoring.",
+      "category": "data",
+      "tags": [
+        "analytics",
+        "data",
+        "methodology",
+        "rigor",
+        "sql",
+        "statistics"
+      ]
+    }
+  ]
+}
