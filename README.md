@@ -2,6 +2,8 @@
 
 **A Claude Code plugin that keeps AI analysis honest.** Twelve skills act as gates: before a headline number counts, Claude has to frame the question, log a prediction, and reconcile to the source. A local SQLite calibration database tracks every prediction against the actual result.
 
+Used almost daily for real analysis inside a corporate network. The data is sensitive, so specifics stay private.
+
 MIT · v0.5 · [Install](#installation)
 
 > An agentic skills framework for analytical work. Methodology that keeps numbers rooted in truth.
