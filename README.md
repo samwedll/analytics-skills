@@ -1,5 +1,9 @@
 # analytics-skills
 
+**A Claude Code plugin that keeps AI analysis honest.** Twelve skills act as gates: before a headline number counts, Claude has to frame the question, log a prediction, and reconcile to the source. A local SQLite calibration database tracks every prediction against the actual result.
+
+MIT · v0.5 · [Install](#installation)
+
 > An agentic skills framework for analytical work. Methodology that keeps numbers rooted in truth.
 
 A Claude Code plugin marketplace built in the spirit of [Superpowers](https://github.com/obra/superpowers) — but where Superpowers enforces software-development discipline (TDD, root-cause debugging, evidence over claims), `analytics-skills` enforces the analytical-work equivalents: framing the question, predicting before querying, reconciling to source, auditing confounds, walking the multiverse of analytical paths, and ensuring every number has a receipt.
@@ -57,21 +61,6 @@ Each arrow is a gate. You don't skip ahead. You don't parade ad-hoc work as rigo
 
 Then start any analytical conversation. The `getting-started` skill bootstraps automatically and routes you through the methodology.
 
-## Updating after editing skills locally
-
-The Skill tool reads from the install cache, not your source repo. If you edit skill files in this repo and start a new Claude Code session, the running session will keep loading the *previously installed* version until you refresh:
-
-```
-/plugin update analytics-skills
-/reload-plugins
-```
-
-`/plugin install` is not enough on its own — if it reports "already installed", nothing has been refreshed. You need `update` then `reload`.
-
-To verify which version is actually loaded, check `~/.claude/plugins/installed_plugins.json`. The `installPath` field for `analytics-skills` is the directory the Skill tool is reading from; compare it against `marketplace.json`'s `version` to confirm.
-
-The install cache at `~/.claude/plugins/cache/analytics-skills/analytics-skills/` accumulates one subdirectory per version installed over time (`0.1.0/`, `0.2.0/`, `0.3.0/`, …). The bootstrap in `getting-started` picks the highest version automatically, so stale cache dirs are harmless — but you can delete old version subdirs by hand if you want a clean slate.
-
 ## The methodology DB
 
 A local SQLite database at `.analytics/methodology.db` (created on first use, see `plugins/analytics-skills/scripts/db.py`) turns the framework from a checklist into a learning system. It logs:
@@ -79,7 +68,7 @@ A local SQLite database at `.analytics/methodology.db` (created on first use, se
 - **Predictions** — every predict-then-query call with predicted value, range, reasoning, confidence, actual, delta, and in-range flag. Builds an analyst calibration curve over time.
 - **Path decisions** — every analyst choice with rationale, alternatives, and pre-specified vs. post-hoc tag. Forensic record of how the analysis was constructed.
 - **Skill activations** — which skills triggered when. Used to evaluate the methodology itself.
-- **Confound library** — domain-specific confounds learned and codified over time. Becomes proprietary IP.
+- **Confound library** — domain-specific confounds learned and codified over time. Becomes a reusable, domain-specific asset.
 - **Source-of-truth registry** — known authoritative numbers for automatic reconciliation.
 - **Reconciliations** — every reconcile-to-source check with deltas.
 
@@ -94,21 +83,7 @@ The methodology layer is domain-agnostic. Domain-specific knowledge lives in *ve
 
 ## Status
 
-v0.5 — same twelve skills, now closing the **missing-adjacent-context** gap surfaced by the post-v0.4 dogfood. An analyst (or LLM session) framing a new question can be unaware that a sibling question — sitting in the same `.analytics/questions/` directory — already documents an intervention that will explain the new question's results. When that happens, `predict-then-query` predictions go OUT_OF_RANGE for a reason the framework could have known about up front. v0.5 adds two gates that close this loop:
-
-- **`framing-the-question`** acquires an *Adjacent context check* section. After the four tests, the analyst must run a new `adjacent-questions` CLI command, review each surfaced sibling question, and either incorporate its findings as confounds or log a `context-check-dismissed` path-decision. Empty results also require a path-decision — the audit trail records the check itself, not just non-empty findings.
-- **`predict-then-query`** acquires a *corrective context check* in its OUT_OF_RANGE branch. Before drilling into query-bug-vs-model-update, the skill re-runs the adjacency CLI and asks the user three concrete questions (active intervention? parallel analysis? pipeline change?), logging an `out-of-range-context-check` path-decision regardless of whether new context surfaces.
-- **`db.py`** acquires the `adjacent-questions` CLI command. Scoring combines slug-token overlap (weight 3.0), decision-keyword overlap (2.0), in-flight status (1.5), and recency (1.0). Pure stdlib; tested via `test_db.py`.
-
-Defense in depth: the preventive check at framing catches filesystem-discoverable context; the corrective check at OUT_OF_RANGE catches everything else.
-
-Earlier v0.4 release notes (still in effect):
-
-- Bootstrap picks the highest-version cached `db.py`; README documents `/plugin update` + `/reload-plugins` refresh ritual.
-- `framing-the-question` working-assumption protocol, pre-aggregated source handling, and Revisions-log re-framing procedure.
-- `data-discovery` sample-metric sanity check, "what NOT to look at" guard, and back-edge handoff to framing.
-
-Domain-generic still; domain knowledge still belongs in vertical packs.
+v0.5 — twelve skills, domain-generic; domain knowledge belongs in vertical packs. Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Credit
 

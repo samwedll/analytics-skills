@@ -28,6 +28,21 @@ git clone https://github.com/samwedll/analytics-skills.git
 cd analytics-skills
 ```
 
+## Updating after editing skills locally
+
+The Skill tool reads from the install cache, not your source repo. If you edit skill files in this repo and start a new Claude Code session, the running session will keep loading the *previously installed* version until you refresh:
+
+```
+/plugin update analytics-skills
+/reload-plugins
+```
+
+`/plugin install` is not enough on its own — if it reports "already installed", nothing has been refreshed. You need `update` then `reload`.
+
+To verify which version is actually loaded, check `~/.claude/plugins/installed_plugins.json`. The `installPath` field for `analytics-skills` is the directory the Skill tool is reading from; compare it against `marketplace.json`'s `version` to confirm.
+
+The install cache at `~/.claude/plugins/cache/analytics-skills/analytics-skills/` accumulates one subdirectory per version installed over time (`0.1.0/`, `0.2.0/`, `0.3.0/`, …). The bootstrap in `getting-started` picks the highest version automatically, so stale cache dirs are harmless — but you can delete old version subdirs by hand if you want a clean slate.
+
 ## Running the tests
 
 ```bash
